@@ -90,7 +90,29 @@ measured from the same files by the same method.
   `coxa_l` / `tibia_l` here, following the file names. The arrangement where diagonal pairs
   share parts (what the MuJoCo model used) was also checked and is equally collision-free.
   Set `QUAD_HANDEDNESS=diagonal` to build that one.
-* **Mass is approximate** (236 g): printed parts as solid PLA, 9 g per servo.
+* **Mass is approximate** (391 g): printed parts as solid PLA, 9 g per servo, plus 154.7 g of
+  battery and electronics from the build's bill of materials (below).
+
+### Battery and electronics (`PAYLOAD` in `assembly.py`)
+
+Sizes and masses are the BOM's figures; the parts are simple blocks and cylinders, not detailed models.
+The placement is the same as in the project's MuJoCo model.
+
+| Item | Mass | Where |
+|---|---|---|
+| 2 × 18650 cells + 2-slot holder (76 × 41 × 20 mm) | 108 g | Flat on the floor of the body's inner bay (MEASURED 90.5 × 46 × 19.1 mm), long side fore-aft, centred: the lowest, most central spot for the heaviest part |
+| Perfboard, 70 × 50 mm (ASSUMED, not in the BOM) | 6 g | On the lid, between the corner servos |
+| Arduino Nano | 7 g | On the board, centred, USB to the rear |
+| 12 × 1×3 servo headers | 3.6 g | Two banks of six, one per side |
+| LDO regulator, 3 × 100 µF, screw terminal | 5.5 g | Front of the board, by the battery leads |
+| Switch, LED, 220 Ω resistor | 1.4 g | Rear corners of the board |
+| SG90 leads (BOM 10.6 g with wire vs 9 g) | 19.2 g | Mass only, one bundle per corner on the lid |
+| Hook-up wiring (ASSUMED) | 4 g | Mass only, front of the bay |
+
+`validation.json` → `payload` lists overlaps. The headers pass through the perfboard, as intended. The
+holder overlaps `body_u` by 1010 mm³: the BOM's 20 mm holder is 0.9 mm taller than the bay, so it pushes
+against the lid's ceiling around the central window. Check the real holder's height before relying on this
+fit. No leg touches any payload part in the crawl, trot or jump.
 
 ### Motion
 
@@ -102,7 +124,7 @@ measured from the same files by the same method.
 | Gait | Lateral-sequence crawl (rear-left, front-left, rear-right, front-right), one foot in the air at a time, duty factor 0.84, 40 mm per cycle, 20 mm lift |
 | IK | Every foot target reached exactly (6 × 10⁻¹¹ mm) |
 | Collisions over the cycle | None (every 6th of 145 frames, every pair of parts, every pair of legs, legs against the body) |
-| Static stability | The centre of mass stays inside the triangle of planted feet in every frame, at least **13.7 mm** inside. The body sways 26 mm toward the supporting side, and the sway happens only while all four feet are down |
+| Static stability | The centre of mass stays inside the triangle of planted feet in every frame, at least **15.6 mm** inside (13.7 mm before the battery and electronics were added). The body sways 26 mm toward the supporting side, and the sway happens only while all four feet are down |
 | Joint travel per cycle | Coxa 43°, femur 24°, knee 34° |
 
 The first gait tried failed the stability check (−1.7 mm: the body was still swaying when a leg
@@ -497,7 +519,7 @@ IK, and keeps the crawl:
 * **jump**: in place; crouch 44 mm, push, a parabolic flight under 1 g, feet tucked, landing, recovery. Apex 110 mm above standing, the figure the project's MuJoCo twin reports.
 * Checked per frame: IK residual (0.00 mm), every joint inside the free range found in `validation.json`, part-to-part collisions on a
   sample of frames (none). Written to `export/gait2_validation.json`.
-* **Not checked**: dynamics. A trot is not statically stable (the crawl's 13.7 mm margin does not apply), and the jump height is a design
+* **Not checked**: dynamics. A trot is not statically stable (the crawl's 15.6 mm margin does not apply), and the jump height is a design
   value for the animation, not computed from the servos' torque or the real robot's mass.
 * The site plays three trot strides, then the jump, in a loop (`lib/three/scenes.ts`), the ground slowing to a stop for the jump.
 

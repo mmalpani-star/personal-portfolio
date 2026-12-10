@@ -35,12 +35,32 @@
     },
     "body_clearance_mm": 45.15
   },
-  "mass_g_approx": 236.4,
+  "mass_g_approx": 391.1,
   "com_robot_frame_mm": [
+    0.4,
     -0.2,
-    -0.2,
-    -5.9
+    -7.3
   ],
+  "payload": {
+    "mass_g": 154.7,
+    "overlaps_mm3": [
+      [
+        "payload_battery_holder",
+        "body_u",
+        1010.44
+      ],
+      [
+        "payload_perfboard",
+        "payload_servo_headers_left",
+        184.83
+      ],
+      [
+        "payload_perfboard",
+        "payload_servo_headers_right",
+        184.83
+      ]
+    ]
+  },
   "joint_free_range_about_stance_deg": {
     "front_left": {
       "coxa": [
@@ -125,7 +145,7 @@
       ]
     },
     "collisions": [],
-    "min_static_stability_margin_mm": 13.67,
+    "min_static_stability_margin_mm": 15.59,
     "body_advance_per_cycle_mm": 40.0
   }
 }

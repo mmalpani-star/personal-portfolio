@@ -316,9 +316,63 @@ def posed_parts(spec, q, M):
     return out
 
 
+# --------------------------------------------------------------- payload ---
+# Battery and electronics from the build's bill of materials. Masses are the
+# BOM unit weights; sizes are the BOM dimensions.
+# Positions are in BODY MESH mm (the frame body_u / body_d are exported in):
+#   x front (small) -> rear, y left (small) -> right, z up.
+# MEASURED from body_d / body_u: the inner bay is x 11.3..101.8, y 104.9..150.9,
+# floor top z 55.7, lid ceiling z 74.8 (open window in the middle), lid top 77.28.
+# The coxa servos hang outside the bay (y < 98.3, y > 157.6).
+# Same placement as the project's MuJoCo model (mujoco_sim/build_quadruped_model.py).
+_BAY_FLOOR = 55.7
+_PCX, _PCY = 56.5, I["body_center_xy"][1]          # bay / lid centre
+_CELL_Z = _BAY_FLOOR + 1.2 + 9.0                  # 1.2 mm holder floor, Ø18 cells
+_BOARD_TOP = I["body_u_top_z"] + 1.6
+
+PAYLOAD = [  # name, ("box", centre, size) | ("cyl", p0, p1, radius), mass g, rgb
+    # battery: 2-slot 18650 holder flat on the bay floor, centred (lowest, most central spot)
+    ("battery_holder", ("box", (_PCX, _PCY, _BAY_FLOOR + 10.0), (76.0, 41.0, 20.0)), 15.0, (0.12, 0.12, 0.13)),
+    *[(f"battery_18650_{s}", ("cyl", (_PCX - 32.5, _PCY + dy, _CELL_Z), (_PCX + 32.5, _PCY + dy, _CELL_Z), 9.0),
+       46.5, (0.20, 0.55, 0.35)) for s, dy in (("left", -10.0), ("right", 10.0))],
+    # controller board on the lid (the bay is full of battery); perfboard ASSUMED 70 x 50 mm, ~6 g
+    ("perfboard", ("box", (_PCX, _PCY, I["body_u_top_z"] + 0.8), (70.0, 50.0, 1.6)), 6.0, (0.78, 0.62, 0.32)),
+    ("arduino_nano", ("box", (66.5, _PCY, _BOARD_TOP + 6.0), (45.0, 18.0, 7.0)), 7.0, (0.0, 0.45, 0.6)),
+    *[(f"servo_headers_{s}", ("box", (_PCX, _PCY + dy, _BOARD_TOP + 4.15), (15.2, 7.6, 11.5)), 1.8, (0.08, 0.08, 0.08))
+      for s, dy in (("left", -20.0), ("right", 20.0))],                     # 12 x 1x3 headers, 6 per side
+    ("ldo_regulator", ("box", (28.0, _PCY, _BOARD_TOP + 2.3), (10.4, 15.6, 4.6)), 2.0, (0.05, 0.05, 0.05)),
+    *[(f"cap_100uF_{i}", ("cyl", (38.5, _PCY + dy, _BOARD_TOP), (38.5, _PCY + dy, _BOARD_TOP + 11.0), 3.15), 0.5, (0.15, 0.15, 0.5))
+      for i, dy in enumerate((-8.0, 0.0, 8.0))],
+    ("screw_terminal", ("box", (27.0, _PCY + 15.0, _BOARD_TOP + 5.0), (7.5, 10.0, 10.0)), 2.0, (0.1, 0.6, 0.2)),
+    ("power_switch", ("box", (86.0, _PCY + 18.0, _BOARD_TOP + 6.5), (8.0, 8.0, 13.0)), 1.0, (0.85, 0.85, 0.85)),
+    ("status_led", ("cyl", (86.0, _PCY - 18.0, _BOARD_TOP), (86.0, _PCY - 18.0, _BOARD_TOP + 5.3), 1.5), 0.2, (1.0, 0.1, 0.1)),
+    ("resistor_220R", ("cyl", (75.0, _PCY - 18.0, _BOARD_TOP + 1.15), (81.5, _PCY - 18.0, _BOARD_TOP + 1.15), 1.15), 0.2, (0.8, 0.7, 0.5)),
+]
+# Mass with no geometry (counted in the centre of mass only): SG90 leads
+# (BOM: 10.6 g with wire vs 9 g -> 1.6 g x 12, lumped on the lid, one bundle per
+# corner) and ~4 g of hook-up wire (ASSUMED) at the front of the bay.
+PAYLOAD_POINT_MASSES = [((x, y, I["body_u_top_z"] + 2.0), 4.8)
+                        for x in (30.0, 83.0) for y in (106.0, 150.0)] + [((15.0, _PCY, _BAY_FLOOR + 5.0), 4.0)]
+PAYLOAD_MASS = {f"payload_{n}": g for n, _, g, _ in PAYLOAD}
+PAYLOAD_COLOR = {f"payload_{n}": c for n, _, _, c in PAYLOAD}
+
+
+def payload_parts():
+    """BOM payload meshes in the robot frame, keyed 'payload_<name>'."""
+    out = {}
+    for name, geo, _, _ in PAYLOAD:
+        if geo[0] == "box":
+            m = trimesh.creation.box(geo[2]); m.apply_translation(geo[1])
+        else:
+            m = trimesh.creation.cylinder(radius=geo[3], segment=[geo[1], geo[2]], sections=32)
+        out[f"payload_{name}"] = m.apply_transform(BODY_TO_ROBOT)
+    return out
+
+
 def body_parts(M):
     out = {"body_d": M["body_d"].copy().apply_transform(BODY_TO_ROBOT),
            "body_u": M["body_u"].copy().apply_transform(BODY_TO_ROBOT)}
+    out.update(payload_parts())
     # coxa servos: ears on the body_u top face, shaft up on the coxa axis,
     # case toward the body centre (body_u ear-pair centre is 5.25 mm inboard)
     for (bx, by), name in LEG_NAMES.items():
@@ -463,13 +517,17 @@ def crawl(specs, feet, q_stance):
 
 def com(legs, body, M):
     """Approximate centre of mass: printed parts as solid PLA (100 % infill),
-    9 g per SG90. Non-watertight meshes use their bounding-box centre."""
+    9 g per SG90, BOM masses for the payload (battery, electronics, wiring).
+    Non-watertight meshes use their bounding-box centre."""
     tot, acc = 0.0, np.zeros(3)
     for parts in [body] + list(legs.values()):
         for k, m in parts.items():
-            g = SG90["mass_g"] if "servo" in k else abs(m.volume) * PLA
+            g = PAYLOAD_MASS[k] if k in PAYLOAD_MASS else SG90["mass_g"] if "servo" in k else abs(m.volume) * PLA
             c = m.center_mass if m.is_watertight else m.bounds.mean(0)
             tot += g; acc += g * c
+    if "body_d" in body:   # point masses ride on the trunk
+        for p, g in PAYLOAD_POINT_MASSES:
+            tot += g; acc += g * (BODY_TO_ROBOT @ [*p, 1.0])[:3]
     return acc / tot, tot
 
 
@@ -565,7 +623,8 @@ def export_glb(specs, q_st, clips, M):
     sc.graph.update(frame_from="quadruped", frame_to="trunk", matrix=rest["trunk"])
     body = body_parts(M)
     for k, m in body.items():
-        m = m.copy(); m.visual = mat(COLORS["servo"] if "servo" in k else COLORS["body"])
+        m = m.copy()
+        m.visual = mat(PAYLOAD_COLOR[k] if k in PAYLOAD_COLOR else COLORS["servo"] if "servo" in k else COLORS["body"])
         sc.add_geometry(m, node_name=k, geom_name=k, parent_node_name="trunk")
     for s in specs:
         L = f"leg_{s['name']}"
@@ -670,6 +729,17 @@ def export_cad(specs, q_st, M):
         cx, _ = I["body_center_xy"]
         T = BODY_TO_ROBOT @ frame((bx, by, I["body_u_top_z"] + _tip_above_ear), (np.sign(cx - bx), 0, 0), (0, 0, 1))
         sv = loc(T) * sg; sv.label = f"{name}_coxa_sg90"; sv.color = Color(*COLORS["servo"]); kids.append(sv)
+    pay = []
+    for name, geo, _, rgb in PAYLOAD:   # BOM payload as simple solids (body mesh mm -> robot frame)
+        if geo[0] == "box":
+            shape = Pos(*geo[1]) * Box(*geo[2])
+        else:
+            p0, p1 = np.asarray(geo[1], float), np.asarray(geo[2], float)
+            ax = (p1 - p0) / np.linalg.norm(p1 - p0)
+            x = np.cross(ax, [0, 0, 1.0]) if abs(ax[2]) < 0.9 else np.array([1.0, 0, 0])
+            shape = loc(frame((p0 + p1) / 2, x, ax)) * Cylinder(geo[3], float(np.linalg.norm(p1 - p0)))
+        shape = loc(BODY_TO_ROBOT) * shape; shape.label = name; shape.color = Color(*rgb); pay.append(shape)
+    kids.append(Compound(label="payload", children=pay))
     for spec in specs:
         W = leg_world(spec, q_st[spec["name"]])
         leg = []
@@ -722,6 +792,16 @@ def main():
     c, mass = com(legs, body, M)
     report["mass_g_approx"] = round(mass, 1)
     report["com_robot_frame_mm"] = np.round(c, 1).tolist()
+    # payload fit: overlap (mm³) of each BOM item with the printed body, coxa servos and other items
+    fixed = {k: m for k, m in body.items() if not k.startswith("payload_")}
+    pay = {k: m for k, m in body.items() if k.startswith("payload_")}
+    report["payload"] = dict(
+        mass_g=round(sum(PAYLOAD_MASS.values()) + sum(g for _, g in PAYLOAD_POINT_MASSES), 1),
+        overlaps_mm3=[(a, b, round(v, 2)) for a, ma in pay.items()
+                      for b, mb in list(fixed.items()) + [(k, m) for k, m in pay.items() if k > a]
+                      if (v := overlap(ma, mb)) > 0.5
+                      and not (a.startswith("payload_battery_18650") and b == "payload_battery_holder")],
+    )
 
     report["joint_free_range_about_stance_deg"] = {s["name"]: joint_sweep(s, q_st[s["name"]], M, body) for s in specs}
 
