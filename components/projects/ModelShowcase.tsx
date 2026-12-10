@@ -286,7 +286,7 @@ export function QuadrupedShowcase({ project, index, total }: { project: Project 
       facing={Math.PI}
       framing={{ distance: 1.95, target: 0.4 }}
       label="3D model of the quadruped, walking. Turn on Rotate & zoom to inspect it."
-      note="Assembled in CAD from the original printed-part files, joint by joint from their holes. The trot and the jump are animations solved with inverse kinematics and checked for reach, joint range and collisions; they are not simulation results (the MuJoCo twin used a statically stable crawl and reports about 11 cm for its jump, the height drawn here). The physical robot is still being brought up."
+      note="Assembled in CAD from the original printed-part files, joint by joint from their holes. The battery and electronics from the bill of materials are on board: the 18650 pack inside the body, the controller board on top. The trot and the jump are animations solved with inverse kinematics and checked for reach, joint range and collisions; they are not simulation results (the MuJoCo twin used a statically stable crawl and, at its full 390 g, reports about 7.6 cm for its jump, the height drawn here). The physical robot is still being brought up."
     />
   );
 }

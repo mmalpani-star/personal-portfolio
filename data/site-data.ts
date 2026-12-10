@@ -149,7 +149,7 @@ export const projects: Project[] = [
     shortTitle: 'Quadruped',
     teaser:
       'Four 3-DOF legs, a Python kinematics framework, and a MuJoCo twin that walks, turns and jumps. Hardware locomotion is in progress.',
-    chips: ['4 × 3-DOF legs', 'FK + IK in Python', 'MuJoCo: ~11 cm jump'],
+    chips: ['4 × 3-DOF legs', 'FK + IK in Python', 'MuJoCo: ~7.6 cm jump'],
     category: 'Robotics / Kinematics',
     status: 'IN PROGRESS',
     statusNote:
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     summary:
       'I assembled an open-source quadruped platform with four 3-DOF legs, developed an object-oriented Python kinematics framework, and built a physics simulation of the robot from its own 3D-printed part files that walks, turns, and jumps in MuJoCo.',
     description:
-      'I assembled an open-source quadruped platform with four 3-DOF legs. Each leg consists of a Coxa, Femur, and Tibia. I developed a Python object-oriented framework for forward kinematics, inverse kinematics, servo control, joint-angle based control, end-effector coordinate based control, and workspace visualization. I then built a MuJoCo physics simulation of the robot directly from its STL print files: joint pivots were located from the servo-mount and bearing holes in the meshes, the model was validated against my NumPy forward kinematics, and the simulated robot walks with a statically stable crawl gait, turns in place by driving its left and right legs in opposite directions, and jumps about 11 cm using the same servo torque limits. The physical quadruped is assembled but is not currently walking, and hardware issues are still being worked through.',
+      'I assembled an open-source quadruped platform with four 3-DOF legs. Each leg consists of a Coxa, Femur, and Tibia. I developed a Python object-oriented framework for forward kinematics, inverse kinematics, servo control, joint-angle based control, end-effector coordinate based control, and workspace visualization. I then built a MuJoCo physics simulation of the robot directly from its STL print files: joint pivots were located from the servo-mount and bearing holes in the meshes, the model was validated against my NumPy forward kinematics, and the simulated robot walks with a statically stable crawl gait, turns in place by driving its left and right legs in opposite directions, and, carrying its battery and electronics (390 g in all), jumps about 7.6 cm using the same servo torque limits. The physical quadruped is assembled but is not currently walking, and hardware issues are still being worked through.',
     role: 'Independent builder and developer',
     technologies: ['Python', 'NumPy', 'MuJoCo', 'Matplotlib', 'Robotics', 'Kinematics', 'Servo Control'],
     highlights: [
@@ -168,7 +168,7 @@ export const projects: Project[] = [
       'MuJoCo simulation built from the printed STL parts, validated against the FK model',
       'Statically stable crawl gait walking in simulation',
       'In-place turning at about 14°/s with tank-steer leg control',
-      'Crouch-and-thrust jump: about 11 cm of liftoff, lands upright',
+      'Crouch-and-thrust jump at the full 390 g: about 7.6 cm of liftoff',
     ],
     github: 'https://github.com/mmalpani-star/Quadruped-leg-kinematics',
     externalLinks: [{ label: '3D FK derivation (PDF)', href: '/documents/quadruped-3d-fk-derivation.pdf' }],
@@ -321,7 +321,7 @@ if __name__ == "__main__":
         src: '/videos/projects/quadruped/quadruped-jumping.mp4',
         poster: '/images/projects/quadruped/quadruped-jumping-poster.jpg',
         alt: 'Simulated quadruped crouching and jumping in MuJoCo',
-        caption: 'Jumping: crouch, thrust, about 11 cm of liftoff, land upright',
+        caption: 'Jumping, recorded before the battery and electronics were added: about 11 cm of liftoff (7.6 cm at the full 390 g)',
         width: 1280,
         height: 808,
       },

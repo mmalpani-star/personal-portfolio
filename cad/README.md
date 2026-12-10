@@ -516,7 +516,7 @@ IK, and keeps the crawl:
 
 * **trot**: diagonal pairs swing together, 0.9 s per cycle, 100 mm per cycle, swing feet on a velocity-matched Hermite path and a
   sin^2 lift (no snap at lift-off or touch-down), 2.5 mm body bob, no sideways sway, planted feet do not slip.
-* **jump**: in place; crouch 44 mm, push, a parabolic flight under 1 g, feet tucked, landing, recovery. Apex 110 mm above standing, the figure the project's MuJoCo twin reports.
+* **jump**: in place; crouch 44 mm, push, a parabolic flight under 1 g, feet tucked, landing, recovery. Apex 76 mm above standing, the figure the project's MuJoCo twin reports with the battery and electronics on board (it was 110 mm before they were added).
 * Checked per frame: IK residual (0.00 mm), every joint inside the free range found in `validation.json`, part-to-part collisions on a
   sample of frames (none). Written to `export/gait2_validation.json`.
 * **Not checked**: dynamics. A trot is not statically stable (the crawl's 15.6 mm margin does not apply), and the jump height is a design

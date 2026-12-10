@@ -49,21 +49,21 @@
       "period": 2.0,
       "crouch": 44.0,
       "push_top": 38.0,
-      "apex": 110.0,
+      "apex": 76.0,
       "tuck": 62.0,
       "settle": 34.0,
       "frames": 200
     },
     "ik_max_residual_mm": 0.0,
     "flight": {
-      "v0_mm_s": 1188.5453293837809,
-      "air_time_s": 0.24231301312615308,
+      "v0_mm_s": 863.4581634335274,
+      "air_time_s": 0.176036322820291,
       "lift_off_s": 0.75,
-      "land_s": 0.992313013126153
+      "land_s": 0.926036322820291
     },
     "body_height_mm": {
       "min": -44.0,
-      "max": 110.0
+      "max": 76.0
     },
     "joint_travel_deg": {
       "front_left": [

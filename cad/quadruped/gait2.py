@@ -16,7 +16,7 @@ shuffle. This script adds
 and keeps "crawl" in the file.
 
 What it is NOT: a dynamics simulation. A trot is not statically stable (the crawl's 13.7 mm margin is gone), and the jump's
-height is a design choice for the animation (set to 110 mm, the figure the project's MuJoCo twin reports), not a result
+height is a design choice for the animation (set to 76 mm, the figure the project's MuJoCo twin reports with its battery and electronics), not a result
 computed from the servos' torque or the real robot's mass. Every pose IS checked here: IK residual, joint angles against
 the free ranges found in validation.json, and part-to-part collisions on a sample of frames.
 """
@@ -45,7 +45,8 @@ JUMP = dict(
     period=2.0,                  # s for the whole move
     crouch=44.0,                 # mm the body sinks before the push
     push_top=38.0,               # mm above standing at lift-off (legs fully extended)
-    apex=110.0,                  # mm above standing at the top of the flight
+    apex=76.0,                   # mm above standing at the top of the flight: the MuJoCo twin's liftoff
+                                 # with the BOM battery and electronics on board (110 mm before they were added)
     tuck=62.0,                   # mm the feet are drawn up in flight, relative to lift-off
     settle=34.0,                 # mm the body sinks on landing before it recovers
     frames=200,
