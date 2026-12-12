@@ -769,3 +769,109 @@ export async function createExplodedStage(opts: ExplodeOptions): Promise<Explode
 export function createAqmStage(opts: StageOptions & { manifest: ExplodeManifest; src: string }) {
   return createExplodedStage({ ...opts, unlabelled: ['enclosure_body'] });
 }
+
+// --------------------------------------------------------------------------
+// Turntable: one product model standing upright, turning slowly. Drag to turn it once inspection is on.
+
+export async function createTurntableStage(
+  opts: StageOptions & {
+    src: string;
+    /** Name of a node that must end up at the top (e.g. a vape's mouthpiece); the model is flipped if it is low. */
+    topNode?: string;
+    /** Degrees per second of the idle turn. */
+    spin?: number;
+  },
+): Promise<Stage> {
+  const { canvas, reducedMotion, src, topNode, spin = 14 } = opts;
+  const { renderer, scene, camera, shadow, dispose: disposeBase, fit, onResize } = base(canvas);
+  let gltf;
+  try {
+    gltf = await new GLTFLoader().loadAsync(src);
+  } catch (error) {
+    disposeBase();
+    opts.onError?.(error);
+    throw error;
+  }
+
+  // stand the model on its longest axis, the named part at the top, 1 unit tall, feet on the ground
+  const box = (o: THREE.Object3D) => new THREE.Box3().setFromObject(o);
+  const orient = new THREE.Group();
+  orient.add(gltf.scene);
+  orient.updateMatrixWorld(true);
+  const size = box(orient).getSize(new THREE.Vector3());
+  if (size.x > size.y && size.x >= size.z) orient.rotation.z = Math.PI / 2;
+  else if (size.z > size.y && size.z > size.x) orient.rotation.x = -Math.PI / 2;
+  orient.updateMatrixWorld(true);
+  const top = topNode ? gltf.scene.getObjectByName(topNode) : undefined;
+  if (top && box(top).getCenter(new THREE.Vector3()).y < box(orient).getCenter(new THREE.Vector3()).y) {
+    orient.rotation.x += Math.PI;
+    orient.updateMatrixWorld(true);
+  }
+  const b = box(orient);
+  const k = 1 / b.getSize(new THREE.Vector3()).y;
+  const model = new THREE.Group();
+  model.add(orient);
+  model.scale.setScalar(k);
+  const c = b.getCenter(new THREE.Vector3());
+  model.position.set(-c.x * k, -b.min.y * k, -c.z * k);
+  const turn = new THREE.Group();
+  turn.add(model);
+  scene.add(turn);
+  shadow.scale.setScalar(0.75);
+
+  // framed straight on and a touch above, centred on the model's middle
+  const target = new THREE.Vector3(0, 0.5, 0);
+  const baseHome = new THREE.Vector3(0, 0.68, 2.6);
+  const home = new THREE.Vector3();
+  camera.position.copy(fit(baseHome, target, home, 1.2));
+  const controls = makeControls(camera, canvas, target);
+  camera.lookAt(target); // after the controls: creating them re-aims the camera at the origin
+  controls.minDistance = 1.2;
+  controls.maxDistance = 6;
+  onResize(() => {
+    fit(baseHome, target, home, 1.2);
+    if (!controls.enabled) {
+      camera.position.copy(home);
+      camera.lookAt(target);
+    }
+    run.wake();
+  });
+
+  const run = loop((dt) => {
+    if (!reducedMotion && !controls.enabled) turn.rotation.y += THREE.MathUtils.degToRad(spin) * dt;
+    if (controls.enabled) controls.update();
+    renderer.render(scene, camera);
+    opts.onFrame?.();
+    return !reducedMotion || controls.enabled;
+  });
+  controls.addEventListener('change', () => run.wake());
+  opts.onReady?.();
+  run.wake();
+
+  return {
+    setProgress: () => undefined,
+    setInspect(on) {
+      controls.enabled = on;
+      controls.enableZoom = on;
+      run.wake();
+    },
+    zoom(f) {
+      const d = camera.position.clone().sub(controls.target);
+      d.setLength(clamp(d.length() * f, controls.minDistance, controls.maxDistance));
+      camera.position.copy(controls.target).add(d);
+      run.wake();
+    },
+    reset() {
+      camera.position.copy(home);
+      controls.target.copy(target);
+      turn.rotation.y = 0;
+      run.wake();
+    },
+    setVisible: (v) => run.setVisible(v),
+    dispose() {
+      run.stop();
+      controls.dispose();
+      disposeBase();
+    },
+  };
+}

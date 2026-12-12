@@ -479,6 +479,39 @@ export function HydroSafeShowcase({ project, index, total }: { project: Project 
 
 // ------------------------------------------------------------------ photos --
 /** Projects with no 3D model are shown the same way, with their project photo in place of the model. */
+// --------------------------------------------------------------- turntable --
+/** One product model on a slow turntable (Vapict's vape). Same controls as the other model tiles. */
+export function VapictShowcase({ project, index, total }: { project: Project } & Place) {
+  const hostRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [inspecting, setInspecting] = useState(false);
+  const { status, stageRef } = useLazyStage<Stage>(hostRef, canvasRef, async (canvas, reduced) => {
+    const { createTurntableStage } = await import('@/lib/three/scenes');
+    return createTurntableStage({ canvas, reducedMotion: reduced, src: '/models/vapict/vape.glb', topNode: 'Object_6' });
+  });
+  const toggle = () => {
+    const next = !inspecting;
+    setInspecting(next);
+    stageRef.current?.setInspect(next);
+  };
+  return (
+    <section ref={hostRef} className={styles.tile} aria-label={`${project.title}, 3D model`}>
+      <div className={styles.tileView}>
+        <canvas ref={canvasRef} className={styles.canvas} data-inspecting={inspecting} role="img" aria-label="3D model of a disposable vape, turning slowly." />
+        {status === 'failed' ? <Fallback project={project} /> : null}
+        {status === 'loading' ? <span className={styles.loading}>Loading model…</span> : null}
+        {status === 'ready' ? <InspectControls stage={stageRef} inspecting={inspecting} onToggle={toggle} /> : null}
+      </div>
+      <TileCaption
+        project={project}
+        index={index}
+        total={total}
+        note={'The vape model used in the app: "Vape BerryCloud Conzept" by Fabio Roloff (Sketchfab), CC BY 4.0.'}
+      />
+    </section>
+  );
+}
+
 export function PhotoShowcase({ project, index, total }: { project: Project } & Place) {
   const hero = project.heroMedia?.type === 'image' ? project.heroMedia : undefined;
   // Fill the frame when the picture is close to its shape; otherwise show all of it rather than crop it.

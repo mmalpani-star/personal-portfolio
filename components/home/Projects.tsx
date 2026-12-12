@@ -10,6 +10,7 @@ import {
   HydroSafeShowcase,
   PhotoShowcase,
   QuadrupedShowcase,
+  VapictShowcase,
 } from '@/components/projects/ModelShowcase';
 import { displayProjects } from '@/data/site-data';
 import type { Project } from '@/data/site-data';
@@ -81,6 +82,7 @@ const scenes: Record<string, (props: ShowcaseProps) => JSX.Element> = {
   'air-quality-monitor': AqmShowcase,
   hydrosafe: HydroSafeShowcase,
   'cubesat-antenna-mechanism': CubesatShowcase,
+  vapict: VapictShowcase,
 };
 
 const rows: { slug: string; from: 'left' | 'right' }[][] = [
