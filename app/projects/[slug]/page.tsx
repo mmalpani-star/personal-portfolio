@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Reveal } from '@/components/animation';
 import { Parallax } from '@/components/effects/Parallax';
+import { HeroModel } from '@/components/project/HeroModel';
 import { ProjectGallery } from '@/components/project/ProjectGallery';
 import styles from '@/components/project/Project.module.css';
 import { Icon } from '@/components/ui/Icon';
@@ -101,7 +102,22 @@ export default function ProjectPage({ params }: Params) {
             ) : null}
           </div>
 
-          {hero ? (
+          {project.heroModel ? (
+            <figure className={`${styles.heroFigure} reveal-eager`} style={{ animationDelay: '0.1s' }}>
+              <div className={`corners ${styles.heroFrame}`} style={{ width: 'min(100%, calc(70svh * 1.6))' }}>
+                <HeroModel
+                  src={project.heroModel.src}
+                  topNode={project.heroModel.topNode}
+                  label={project.heroModel.label}
+                  className={styles.heroMedia}
+                />
+              </div>
+              <figcaption className={styles.galleryCaption}>
+                <span className={styles.figIndex}>FIG. 00</span>
+                <span>{project.heroModel.caption}</span>
+              </figcaption>
+            </figure>
+          ) : hero ? (
             <figure className={`${styles.heroFigure} reveal-eager`} style={{ animationDelay: '0.1s' }}>
               <div
                 className={`corners ${styles.heroFrame}`}

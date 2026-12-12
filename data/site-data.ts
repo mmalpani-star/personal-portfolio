@@ -64,6 +64,8 @@ export type Project = {
     title: string;
   };
   heroMedia?: ProjectMediaItem;
+  /** Optional 3D model shown as the page hero in place of heroMedia (heroMedia stays as the thumbnail elsewhere). */
+  heroModel?: { src: string; topNode?: string; label: string; caption: string };
   galleryImages?: ProjectMediaItem[];
   showcaseMedia?: ProjectMediaItem[];
   /** Optional PDF documents embedded (viewable inline) on the project page. */
@@ -563,6 +565,12 @@ if __name__ == "__main__":
     ],
     github: 'https://github.com/mmalpani-star/vapict',
     externalLinks: [{ label: 'Live app', href: 'https://vapict-app.vercel.app/' }],
+    heroModel: {
+      src: '/models/vapict/vape.glb',
+      topNode: 'Object_6',
+      label: '3D model of a disposable vape, turning slowly. Use Rotate & zoom to turn it yourself.',
+      caption: 'The vape model used in the app: "Vape BerryCloud Conzept" by Fabio Roloff (Sketchfab), CC BY 4.0',
+    },
     heroMedia: {
       type: 'image',
       src: '/images/projects/vapict/vapict-onboarding.jpg',
