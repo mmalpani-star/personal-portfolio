@@ -46,6 +46,9 @@
   align-items: start;
   overflow-x: clip;       /* a tile sliding in from the side never makes the page scroll sideways */
 }
+/* a row with one project: the same tile width as the others, centred */
+.row[data-single] { grid-template-columns: minmax(0, 1fr); width: calc(50% - clamp(32px, 5vw, 72px) / 2); margin: 0 auto; }
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .row[data-single] { width: auto; }
 }

@@ -71,6 +71,13 @@ export const SKILL_LOGOS: SkillLogo[] = [
     svg: `<path ${S} d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4l8-4.6ZM12 12 20 7.4M12 12 4 7.4M12 12v9.2"/>`,
   },
   {
+    label: '3D Printing',
+    group: 'engineering',
+    concept: true,
+    // a printer frame, the nozzle on its gantry, and a part being built up layer by layer
+    svg: `<path ${S} d="M3.5 3.5h17v17h-17zM3.5 7.5h17"/><path ${S} d="M10.5 7.5v2.6h3V7.5M12 10.1v1.6"/><path fill="var(--c1)" d="M8.5 17.6h7v1.4h-7zM9.3 15.6h5.4v1.4H9.3zM10.1 13.6h3.8V15h-3.8z"/>`,
+  },
+  {
     label: 'Soldering',
     group: 'engineering',
     concept: true,

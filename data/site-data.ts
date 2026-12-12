@@ -542,42 +542,73 @@ if __name__ == "__main__":
     ],
   },
   {
+    slug: 'vapict',
+    tier: 'software',
+    title: 'Vapict',
+    shortTitle: 'Vapict',
+    teaser: 'An app that helps people quit vaping with psychological methods: craving alerts, usage analytics and daily health alerts.',
+    chips: ['Craving-time alerts', 'Usage analytics', 'Daily health alerts'],
+    category: 'Health / Web Application',
+    status: 'COMPLETED',
+    statusNote: 'Live at vapict-app.vercel.app.',
+    summary: 'A web app that helps people addicted to vaping quit, with the help of psychological methods.',
+    description:
+      'Vapict helps people addicted to vaping quit, using psychological methods. It tracks peak craving times and alerts users with notifications to focus on their to-do list, with deadlines and consequences. It shows vape usage analytics with an estimated respiratory impact, and delivers daily peer-reviewed health alerts on the effects of vaping. Built in December 2026.',
+    role: 'Independent builder',
+    technologies: ['Web app', 'Notifications', 'Analytics'],
+    highlights: [
+      'Tracks peak craving times and alerts users via notifications to focus on their to-do list, with deadlines and consequences',
+      'Vape usage analytics and estimated respiratory impact',
+      'Daily peer-reviewed health alerts on the effects of vaping',
+    ],
+    github: 'https://github.com/mmalpani-star/vapict',
+    externalLinks: [{ label: 'Live app', href: 'https://vapict-app.vercel.app/' }],
+    heroMedia: {
+      type: 'image',
+      src: '/images/projects/vapict/vapict-onboarding.jpg',
+      alt: 'Vapict onboarding: "Which vape do you use?" with puff-count and nicotine-strength choices',
+      caption: 'Onboarding — setting up your vape',
+      width: 2000,
+      height: 1250,
+    },
+  },
+  {
     slug: 'borderpulse',
     tier: 'software',
     title: 'BorderPulse',
     shortTitle: 'BorderPulse',
     teaser:
-      'Hackathon logistics tool for border-crossing delays and rerouting. Top 7 at cOmpiled-2026.',
-    chips: ['Top 7 of 200+ teams', 'Rerouting decisions', 'Driver communication'],
+      'Hackathon logistics tool for border-crossing delays and rerouting. Top 7 of 300+ teams at cOmpiled-16.',
+    chips: ['Top 7 of 300+ teams', 'Rerouting decisions', 'Driver communication'],
     category: 'Hackathon / Logistics',
     status: 'PROTOTYPE',
-    statusNote: 'Hackathon prototype demonstrated at cOmpiled-2026; not a deployed commercial logistics system.',
+    statusNote: 'Hackathon prototype demonstrated at cOmpiled-16; not a deployed commercial logistics system.',
     summary:
       'A logistics platform concept for dispatchers and receivers that helps evaluate border-crossing conditions, identify delays, and make rerouting decisions.',
     description:
       'BorderPulse addresses uncertainty in cross-border freight logistics. It helps dispatchers evaluate border-crossing conditions, identify delays, and make rerouting decisions. Its core innovation is an automated driver communication workflow that can contact truck drivers and communicate rerouting instructions, reducing the need for manual coordination.',
-    role: 'cOmpiled-2026 UCSD Hackathon project',
+    role: 'cOmpiled-16 UCSD Hackathon project (2026)',
     technologies: ['Logistics', 'Routing Decisions', 'Driver Communication'],
     github: 'https://github.com/mmalpani-star/borderpulse',
     highlights: [
-      'Top 7 at the cOmpiled-2026 UCSD Hackathon',
+      'Top 7 out of 300+ teams at the cOmpiled-16 UCSD Hackathon',
       'Built for dispatchers and receivers navigating cross-border freight uncertainty',
       'Border-condition and delay awareness for rerouting decisions',
       'Automated driver communication workflow concept',
     ],
     sections: ['Overview', 'Hackathon / Presentation'],
     achievement: {
-      label: 'cOmpiled-2026 UCSD Hackathon',
-      detail: 'Top 7 · 441 participants · 200+ teams',
+      label: 'cOmpiled-16 UCSD Hackathon',
+      detail: 'Top 7 · 300+ teams',
     },
     gallerySection: {
       eyebrow: 'Hackathon / presentation',
-      title: 'BorderPulse at cOmpiled-2026',
+      title: 'BorderPulse at cOmpiled-16',
     },
     heroMedia: {
       type: 'image',
       src: '/images/projects/borderpulse/borderpulse-presentation.jpeg',
-      alt: 'BorderPulse presentation at the cOmpiled-2026 UCSD Hackathon',
+      alt: 'BorderPulse presentation at the cOmpiled-16 UCSD Hackathon',
       caption: 'BorderPulse presentation',
       width: 2000,
       height: 1333,
@@ -586,7 +617,7 @@ if __name__ == "__main__":
       {
         type: 'image',
         src: '/images/projects/borderpulse/borderpulse-demo-setup.jpeg',
-        alt: 'BorderPulse demo setup during the cOmpiled-2026 presentation',
+        alt: 'BorderPulse demo setup during the cOmpiled-16 presentation',
         caption: 'Demo setup',
         width: 2000,
         height: 1333,
@@ -602,7 +633,7 @@ if __name__ == "__main__":
       {
         type: 'image',
         src: '/images/projects/borderpulse/borderpulse-presentation-wide.jpeg',
-        alt: 'BorderPulse team presentation on the cOmpiled-2026 stage',
+        alt: 'BorderPulse team presentation on the cOmpiled-16 stage',
         caption: 'Presentation stage',
         width: 2000,
         height: 1333,
@@ -814,17 +845,15 @@ export const experience: Experience[] = [
     ],
   },
   {
-    title: 'Event Organiser',
-    organization: 'Pickle It Down',
-    dates: 'May 2024 – Jan 2026',
-    summary: 'Co-founded a pickleball community: 50+ players, ~8,000 profile visits a month, ~₹50,000 revenue.',
+    title: 'Founder',
+    organization: 'pickleitdown',
+    location: 'Surat, Gujarat',
+    dates: 'May 2024 – Dec 2025',
+    summary: 'Founded a local pickleball community of 100+ players and ran its tournaments.',
     details: [
-      'Co-founded a pickleball community that brought together 50+ players for tournaments and social events',
-      'Managed venue booking, logistics, catering, and match-fixture planning',
-      'Built and grew an Instagram community to promote events and keep players engaged — ~8,000 profile visits a month and 51,781+ views on reels',
-      'Earned ~₹50,000 (INR) in revenue',
-      'Organised get-togethers and social sessions so players could meet new people and play together',
-      'Motto: “We connect, you play.”',
+      'Organised pickleball tournaments in the locality and formed a community of 100+ pickleball enthusiasts',
+      'Co-ordinated between venue owners, vendors, players and sponsors for tournaments, making four figures in revenue',
+      'Handled social media for regular updates and posted content from tournaments for audience growth',
     ],
     socialLink: {
       label: 'Pickle It Down on Instagram',
@@ -853,17 +882,17 @@ export const education: Education[] = [
 export const awards: Award[] = [
   {
     name: 'SanD Hacks 2026',
-    detail: 'Winner — MLH Best Use of Tiger Data',
+    detail: 'Placed 1st — Best Use of Tiger Data track, out of 200+ teams',
     year: '2026',
-    figure: 'Winner',
-    context: '— MLH Best Use of Tiger Data',
+    figure: '1st',
+    context: '— Best Use of Tiger Data track · 200+ teams',
   },
   {
-    name: 'cOmpiled-2026 UCSD Hackathon',
-    detail: 'Top 7 of 200+ teams',
+    name: 'cOmpiled-16 UCSD Hackathon',
+    detail: 'Top 7 out of 300+ teams',
     year: '2026',
     figure: 'Top 7',
-    context: 'of 200+ teams · 441 participants',
+    context: 'of 300+ teams',
   },
   {
     name: 'International Computer Science Competition Finalist',
@@ -899,14 +928,14 @@ export const technicalInterests = [
 ];
 
 export const verifiedSkills = {
-  programming: ['Python', 'Java', 'TypeScript', 'C/C++', 'MySQL'],
-  engineering: ['Embedded Systems', 'PCB Design', 'CAD', 'Soldering', 'IoT Systems', 'Vibe Coding'],
+  programming: ['Python', 'Java', 'C/C++', 'TypeScript'],
+  engineering: ['Embedded Systems', 'PCB Design', 'Soldering', 'IoT Systems', 'Vibe Coding', '3D Printing'],
   software: ['Onshape', 'GitHub', 'EasyEDA', 'CST Studio', 'Claude Code', 'Codex'],
 };
 
 export const contactLinks: ContactLink[] = [
   { label: 'GitHub', href: 'https://github.com/mmalpani-star' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/madhav-malpani-a79189261/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/malpanimadhav' },
   { label: 'Handshake', href: 'https://ucsd.joinhandshake.com/profiles/tg66pu' },
   { label: 'Instagram', href: 'https://www.instagram.com/madhav_malpani105/' },
 ];

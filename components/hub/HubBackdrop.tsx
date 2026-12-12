@@ -12,7 +12,7 @@ const fact = (big: string, small: string): Tile => ({ kind: 'fact', big, small }
 const ROWS: Tile[][] = [
   [
     img('/images/projects/quadruped/quadruped_full_build.jpeg', 4, 3),
-    fact('Winner', 'SanD Hacks 2026 · MLH Best Use of Tiger Data'),
+    fact('1st', 'SanD Hacks 2026 · Best Use of Tiger Data · 200+ teams'),
     img('/images/about/naruto-sasuke-still.jpg', 16, 9, '/images/about/naruto-sasuke.gif'),
     img('/images/projects/cubesat/cubesat-assembly.jpg', 3, 4),
     img('/images/experience/triton-robotics-purdue-arcc.jpg', 4, 3),
@@ -21,7 +21,7 @@ const ROWS: Tile[][] = [
     img('/images/about/sketch-madara.jpg', 10, 7),
   ],
   [
-    fact('Top 7', 'cOmpiled-2026 · of 200+ teams'),
+    fact('Top 7', 'cOmpiled-16 · of 300+ teams'),
     img('/images/projects/borderpulse/borderpulse-presentation-wide.jpeg', 3, 2),
     img('/images/about/one-piece.webp', 16, 9),
     img('/images/projects/hydrosafe/hydrosafe-team.jpg', 3, 4),

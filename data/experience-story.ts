@@ -29,7 +29,7 @@ export type ShelfLook = {
 };
 
 export type StoryEntry = {
-  id: 'triton' | 'sandhacks' | 'borderpulse' | 'starlabs' | 'iitk';
+  id: 'triton' | 'sandhacks' | 'borderpulse' | 'starlabs' | 'iitk' | 'pickleitdown';
   title: string;
   /** The organization's mark, shown above the title. */
   logo?: { src: string; alt: string; width: number; height: number };
@@ -52,17 +52,18 @@ export type StoryEntry = {
 export const experienceStory: StoryEntry[] = [
   {
     id: 'triton',
-    title: 'Electronics Member',
+    title: 'Electronics Team Member',
     logo: { src: '/images/experience/triton-robotics-logo.png', alt: 'Triton Robotics logo', width: 146, height: 120 },
     organization: 'Triton Robotics',
     descriptor: 'UC San Diego',
     dates: 'Aug 2026 – Present',
     current: true,
-    intro: 'Training on real boards, then a capstone of my own: a CAN FD transceiver breakout board, taken from PCB V1 to PCB V3.',
+    intro: 'A CAN transceiver breakout board with CAN FD for the main microcontroller (STM32, NVIDIA Jetson), taken from PCB V1 to PCB V3; now designing an alternative to the STM32 board for the main robots.',
     points: [
+      'Designed a CAN transceiver breakout board with CAN FD for the main microcontroller (STM32, NVIDIA Jetson), as my capstone',
+      'Currently designing an alternative to the STM32 board for the main robots',
       'Built an LM555 timer circuit on a general-purpose board during week 1 and week 3 of training',
       'Reviewed an older center-board design for power and signal distribution, then modified the center-board PCB in week 2',
-      'Designed and built a CAN FD transceiver breakout board as the capstone project',
       'Soldered through-hole and SMD components onto boards, assembled PCBs and reviewed datasheets',
     ],
     shelf: { short: 'Triton Robotics', year: '2026', poster: '/images/experience/triton-robotics-purdue-arcc.jpg', focus: '50% 62%', card: '#E2B93B', dark: '#141414', light: '#F3E6B8', type: '#141414' },
@@ -92,7 +93,7 @@ export const experienceStory: StoryEntry[] = [
         'Includes a custom, 3D-printed smartphone camera mount',
       ],
     },
-    achievement: 'Winner — MLH Best Use of Tiger Data',
+    achievement: 'Placed 1st in the Best Use of Tiger Data track (MLH), out of 200+ teams',
     links: [
       { label: 'LinkedIn post', href: 'https://lnkd.in/p/gR9Q_R_Z' },
       { label: 'GitHub', href: 'https://lnkd.in/gXPuN7WM' },
@@ -108,17 +109,17 @@ export const experienceStory: StoryEntry[] = [
   },
   {
     id: 'borderpulse',
-    title: 'BorderPulse — Compiled-2026 UCSD Hackathon',
-    organization: 'cOmpiled-2026',
+    title: 'BorderPulse — cOmpiled-16 UCSD Hackathon',
+    organization: 'cOmpiled-16',
     descriptor: 'UC San Diego hackathon',
     intro:
-      'BorderPulse is the project I built at the Compiled-2026 UCSD Hackathon: a logistics platform concept that helps dispatchers and receivers judge border-crossing conditions, spot delays and decide on rerouting.',
+      'BorderPulse is the project I built at the cOmpiled-16 UCSD Hackathon (2026): a logistics platform concept that helps dispatchers and receivers judge border-crossing conditions, spot delays and decide on rerouting.',
     points: [
       'Border-condition and delay awareness for rerouting decisions',
       'An automated driver-communication workflow that can contact truck drivers with rerouting instructions',
-      'Presented BorderPulse on the cOmpiled-2026 stage and ran the product demonstration',
+      'Presented BorderPulse on the cOmpiled-16 stage and ran the product demonstration',
     ],
-    achievement: 'Top 7 of 200+ teams · 441 participants',
+    achievement: 'Top 7 out of 300+ teams',
     links: [
       { label: 'Project page', href: '/projects/borderpulse', internal: true },
       { label: 'GitHub', href: 'https://github.com/mmalpani-star/borderpulse' },
@@ -133,13 +134,14 @@ export const experienceStory: StoryEntry[] = [
     id: 'starlabs',
     title: 'Mechanical Design & Fabrication Intern',
     organization: 'StarLabs',
-    descriptor: 'Space technology / aeronautical rocketry startup',
+    descriptor: 'Space Technology and Aeronautical Rocketry (space-tech research startup) · Surat, Gujarat',
     dates: 'Jun 2025 – Jul 2025',
-    intro: '3D-printed CubeSat model, antenna deployment mechanism, assembly and soldering.',
+    intro: 'A 1U CubeSat with four aerospace engineers: antenna EMI simulation, the GPS and communication PCB, and burn-wire antenna deployment mechanisms.',
     points: [
-      '3D-printed CubeSat model work',
-      'Antenna deployment mechanism design and testing support',
-      'Assembly and soldering support',
+      'Simulated EMI radiation from a steel tape antenna for a 1U CubeSat using CST Studio',
+      'Designed and soldered the PCB for the GPS and communication system of the CubeSat with 4 aerospace engineers',
+      'Sketched 10+ burn-wire antenna deployment mechanisms inspired by Japanese wood joinery',
+      "Presented the CubeSat's design decisions, engaging 4 founders and 20+ trainees",
     ],
     shelf: { short: 'StarLabs', year: '2025', poster: '/images/experience/starlabs-team.jpeg', focus: '50% 55%', card: '#1F3FB0', dark: '#0D1230', light: '#DCE3F7', type: '#EEF1FB' },
     gallery: [
@@ -149,18 +151,37 @@ export const experienceStory: StoryEntry[] = [
   },
   {
     id: 'iitk',
-    title: 'Machine Learning Intern',
+    title: 'Machine Learning Intern & Trainee',
     organization: 'IIT Kanpur / Techkriti',
+    descriptor: 'Department of Electrical Engineering, Indian Institute of Technology Kanpur · Hybrid',
     dates: 'Jan 2025 – Feb 2025',
-    intro: 'An SVM handwritten-digit classifier in Python, plus the IIT Kanpur Python for AI/ML certification.',
+    intro: 'An SVM digit classifier that reached 98% accuracy, plus the IIT Kanpur Python for AI/ML certification.',
     points: [
-      'Fundamental machine learning and linear algebra study',
-      'SVM-based handwritten digit classifier using Python and scikit-learn',
+      'Studied fundamental machine learning models and linear algebra concepts to understand the foundations of ML',
+      'Applied them in a digit classification project using an SVM model that reached 98% accuracy',
       'Completed the IIT Kanpur Certification Program on Python for Artificial Intelligence, Machine Learning, and Deep Learning, organized by the Department of Electrical Engineering (1–28 June 2024)',
     ],
     shelf: { short: 'IIT Kanpur', year: '2025', poster: '/images/experience/iitk-python-ai-ml-certificate.jpg', focus: '50% 40%', card: '#8C2F39', dark: '#1B0C0E', light: '#F0DDD5', type: '#F7ECE8' },
     gallery: [
       { kind: 'image', src: '/images/experience/iitk-python-ai-ml-certificate.jpg', w: 1400, h: 939, alt: 'IIT Kanpur certificate for the Certification Program on Python for Artificial Intelligence, Machine Learning, and Deep Learning', caption: 'Python for AI, ML & Deep Learning certificate' },
+    ],
+  },
+  {
+    id: 'pickleitdown',
+    title: 'Founder',
+    organization: 'pickleitdown',
+    descriptor: 'Surat, Gujarat',
+    dates: 'May 2024 – Dec 2025',
+    intro: 'A local pickleball community and its tournaments: 100+ players, four-figure revenue.',
+    points: [
+      'Organised pickleball tournaments in the locality and formed a community of 100+ pickleball enthusiasts',
+      'Co-ordinated between venue owners, vendors, players and sponsors for tournaments, making four figures in revenue',
+      'Handled social media for regular updates and posted content from tournaments for audience growth',
+    ],
+    links: [{ label: 'Instagram', href: 'https://www.instagram.com/_pickleitdown_' }],
+    shelf: { short: 'pickleitdown', year: '2024', poster: '/images/experience/pickle-it-down-tournament.jpeg', focus: '50% 40%', card: '#4E8A3E', dark: '#0E1A0B', light: '#E4F0D6', type: '#F2F8EC' },
+    gallery: [
+      { kind: 'image', src: '/images/experience/pickle-it-down-tournament.jpeg', w: 960, h: 1280, alt: 'pickleitdown tournament players with the trophy', caption: 'A pickleitdown tournament' },
     ],
   },
 ];

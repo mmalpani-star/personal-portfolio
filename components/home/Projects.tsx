@@ -90,12 +90,13 @@ const rows: { slug: string; from: 'left' | 'right' }[][] = [
   ],
   [
     { slug: 'tritonspend-ai', from: 'left' },
-    { slug: 'borderpulse', from: 'right' },
+    { slug: 'vapict', from: 'right' },
   ],
   [
     { slug: 'hydrosafe', from: 'right' },
     { slug: 'air-quality-monitor', from: 'left' },
   ],
+  [{ slug: 'borderpulse', from: 'left' }],
 ];
 
 const bySlug = new Map(displayProjects.map((p) => [p.slug, p]));
@@ -116,7 +117,7 @@ export function Projects() {
 
         <div className={styles.rows}>
           {rows.map((row, r) => (
-            <div key={r} className={styles.row} data-row={r + 1}>
+            <div key={r} className={styles.row} data-row={r + 1} data-single={row.length === 1 || undefined}>
               {row.map(({ slug, from }) => {
                 const project = bySlug.get(slug);
                 if (!project) return null;
